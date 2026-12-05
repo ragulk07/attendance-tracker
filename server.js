@@ -291,6 +291,11 @@ app.post('/api/logout', (req, res) => {
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Temporary / Guest Mode route (no browser storage)
+app.get('/temp', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'temp.html'));
+});
+
 // Fallback to index.html for SPA
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
