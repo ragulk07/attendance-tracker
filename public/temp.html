@@ -748,6 +748,7 @@
   select.ABSENT { background-color: var(--absent-bg); color: var(--absent); border-color: var(--absent-border); }
   select.LEAVE { background-color: var(--leave-bg); color: var(--leave); border-color: var(--leave-border); }
   select.HOLIDAY { background-color: var(--holiday-bg); color: var(--holiday); border-color: var(--holiday-border); }
+  select.INACTIVE { background-color: var(--holiday-bg); color: var(--holiday); border-color: var(--holiday-border); }
   select.UPCOMING { background-color: var(--upcoming-bg); color: var(--upcoming); border-color: var(--upcoming-border); }
 
   .status-cell { display: flex; align-items: center; gap: 0.5em; }
@@ -1214,7 +1215,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
-const STATUSES = ['PRESENT', 'ABSENT', 'LEAVE', 'HOLIDAY', 'UPCOMING'];
+const STATUSES = ['PRESENT', 'ABSENT', 'LEAVE', 'HOLIDAY', 'INACTIVE', 'UPCOMING'];
 
 // Strictly in-memory state (NO localStorage, NO sessionStorage)
 let sections = [];
@@ -1439,7 +1440,7 @@ function renderResults(){
 
   function rowHtml(x){
     const { s, idx, r } = x;
-    const excluded = (r.status === 'HOLIDAY' || r.status === 'UPCOMING');
+    const excluded = (r.status === 'HOLIDAY' || r.status === 'INACTIVE' || r.status === 'UPCOMING');
     return `<div class="row ${excluded?'excluded':''}">
       <div class="date">${esc(r.date)}</div>
       <div class="time">${esc(r.time)}</div>
@@ -1484,7 +1485,7 @@ function renderResults(){
   const mu = $('markAllUpcoming');
   if(mu) mu.addEventListener('click', () => {
     everUpcoming.forEach(x => {
-      if(x.r.status !== 'HOLIDAY'){
+      if(x.r.status !== 'HOLIDAY' && x.r.status !== 'INACTIVE'){
         x.r.status = 'UPCOMING';
         saveOverride(portalMeta.batch, x.s.id, x.r.date, x.r.time, 'UPCOMING');
       }

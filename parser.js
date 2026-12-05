@@ -1,6 +1,6 @@
 const cheerio = require('cheerio');
 
-const STATUSES = ['PRESENT', 'ABSENT', 'LEAVE', 'HOLIDAY', 'UPCOMING'];
+const STATUSES = ['PRESENT', 'ABSENT', 'LEAVE', 'HOLIDAY', 'INACTIVE', 'UPCOMING'];
 const DATE_REGEX = /^\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}$/;
 
 /**
@@ -17,6 +17,9 @@ function parseCalculation(lineOrCalc) {
     if (rawReason === 'HOLIDAY') {
       return { status: 'HOLIDAY', weight: 2, rawLabel: null };
     }
+    if (rawReason.includes('INACTIVE')) {
+      return { status: 'INACTIVE', weight: 2, rawLabel: null };
+    }
     return { status: 'UPCOMING', weight: 2, rawLabel: null };
   }
 
@@ -31,7 +34,7 @@ function parseCalculation(lineOrCalc) {
   }
 
   // Fallback direct match if calculation column text is just status
-  const fallback = lineOrCalc.match(/\b(PRESENT|ABSENT|LEAVE|HOLIDAY|UPCOMING)\b/i);
+  const fallback = lineOrCalc.match(/\b(PRESENT|ABSENT|LEAVE|HOLIDAY|INACTIVE|UPCOMING)\b/i);
   if (fallback) {
     const st = fallback[1].toUpperCase();
     return { status: st, weight: 2, rawLabel: null };

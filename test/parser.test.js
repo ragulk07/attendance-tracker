@@ -33,6 +33,13 @@ test('parseCalculation handles all standard and edge cases', () => {
     rawLabel: null
   });
 
+  // Not counted: Inactive session -> INACTIVE, weight = 2
+  assert.deepEqual(parseCalculation('Not counted: Inactive session'), {
+    status: 'INACTIVE',
+    weight: 2,
+    rawLabel: null
+  });
+
   // Not counted: <anything else> -> UPCOMING, weight = 2
   assert.deepEqual(parseCalculation('Not counted: Yet to be conducted'), {
     status: 'UPCOMING',
