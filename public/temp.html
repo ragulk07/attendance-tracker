@@ -164,7 +164,7 @@
     border-bottom: 1px solid var(--border);
     padding-bottom: 1.2em;
     margin-bottom: 2em;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 1.2em;
   }
 
@@ -994,7 +994,33 @@
     background: var(--card-bg);
     color: var(--ink);
     cursor: pointer;
-    max-width: 210px;
+    max-width: 170px;
+    white-space: nowrap;
+  }
+  .hdr-controls {
+    display: flex;
+    gap: 0.45em;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+  .hdr-controls button {
+    white-space: nowrap;
+  }
+  @media (max-width: 780px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hdr-right {
+      width: 100%;
+      align-items: flex-start;
+    }
+    .hdr-controls {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      width: 100%;
+    }
   }
 </style>
 </head>
@@ -1105,12 +1131,12 @@
           <div class="subtitle">Live Saveetha Portal View &amp; Simulator · Signed in as <strong id="hdrUsername">–</strong></div>
         </div>
       </div>
-      <div class="hdr-right">
-        <div style="display:flex; gap:0.4em; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+      <div class="hdr-right" style="margin-left:auto; flex-shrink:0;">
+        <div class="hdr-controls">
           <select id="tempBatchSelect" class="batch-select-hdr" title="Switch Academic Batch"></select>
           <button id="headerSyncBtn" class="portal-btn connected">🔄 Sync</button>
           <button id="themeToggleBtn" class="portal-btn" title="Toggle Dark/Light Mode">🌙</button>
-          <button id="signOutBtn" class="ghost tiny danger">Sign out &amp; Clear</button>
+          <button id="signOutBtn" class="ghost tiny danger" title="Sign out and clear temporary data">Sign out</button>
         </div>
         <div class="datestamp" id="stamp"></div>
       </div>
